@@ -1,0 +1,294 @@
+:root {
+  --workspace-background:
+    radial-gradient(ellipse at -8% 14%, #bacff4 0%, transparent 44%),
+    radial-gradient(ellipse at 103% 27%, #d9d4f7 0%, transparent 48%),
+    linear-gradient(155deg, #edf4fd, #e7eff8 70%, #eff1fc);
+  --glass-panel: #ffffff9c;
+  --glass-bar: #ffffffb5;
+  --glass-toolbar: #ffffff6b;
+  --toolbar-wash-start: #6698f533;
+  --toolbar-wash-end: #a68cec2e;
+  --glass-overlay: #fcfdff80;
+  --glass-drawer: #fbfdffeb;
+  --glass-card: #ffffffa6;
+  --glass-note: #fcfdffe6;
+  --glass-translation: #edf5ffb8;
+  --glass-well: #dce7f597;
+  --glass-edge: #8ba0c239;
+  --glass-reflection: #ffffffd6;
+  --glass-filter: blur(14px) saturate(140%);
+  --panel-highlight: #e7eeff87;
+  --header-highlight: #ffffff40;
+  --dialog-shade: #24304929;
+  --desk-color: #edf2f9;
+  --desk-background:
+    radial-gradient(ellipse at 2% 0%, #e1eafd, transparent 65%),
+    radial-gradient(ellipse at 95% 18%, #deddf367, transparent 58%),
+    radial-gradient(circle, #536f9f27 .65px, transparent .85px);
+  --primary-highlight: #91aff454;
+  --row-edge: #7699e5;
+  --tab-surface: #fff;
+  --soft-inset: #465c951a;
+  --card-shadow: 0 1px 2px #2039630b, 0 4px 13px #30486b0c;
+  --menu-shadow: 0 2px 7px #243c6220, 0 16px 40px -12px #1a315448;
+  --paper-shadow: 0 2px 5px #253a5717, 0 14px 30px -11px #233a6c45;
+  --paper-edge: #c9d5e7;
+  --drawer-shadow: 0 6px 38px #1827434d;
+  --ease-ui: cubic-bezier(.22, .72, .22, 1);
+  --motion-feedback: 150ms;
+  --motion-enter: 210ms;
+  --motion-drawer: 295ms;
+}
+
+:root[data-theme="dark"] {
+  --workspace-background: var(--panel);
+  --glass-panel: #000c;
+  --glass-bar: #000c;
+  --glass-toolbar: #000a;
+  --toolbar-wash-start: #ffffff0a;
+  --toolbar-wash-end: transparent;
+  --glass-overlay: #121212b3;
+  --glass-drawer: #080808dc;
+  --glass-card: var(--card);
+  --glass-note: #101010eb;
+  --glass-translation: var(--card);
+  --glass-well: var(--field);
+  --glass-edge: var(--rule);
+  --glass-reflection: #ffffff28;
+  --glass-filter: blur(16px) saturate(125%);
+  --panel-highlight: #ffffff0b;
+  --header-highlight: #ffffff16;
+  --dialog-shade: #0005;
+  --desk-color: var(--panel);
+  --desk-background: none;
+  --primary-highlight: #d3e5ff4d;
+  --row-edge: #89b0fe;
+  --tab-surface: var(--control);
+  --soft-inset: #ffffff1a;
+  --card-shadow: 0 2px 4px #0005;
+  --menu-shadow: 0 3px 9px #0005, 0 18px 44px -10px #0009;
+  --paper-shadow: 0 2px 6px #0008, 0 15px 33px -10px #0009;
+  --paper-edge: #66738c;
+  --drawer-shadow: 0 8px 42px #0009;
+}
+
+.app-shell { background: var(--workspace-background); }
+:root .reader { background-color: transparent; }
+:root .workspace-header {
+  z-index: 5;
+  background-color: var(--glass-toolbar);
+  background-image:
+    linear-gradient(180deg, var(--header-highlight), transparent),
+    linear-gradient(105deg, var(--toolbar-wash-start), transparent 48%, var(--toolbar-wash-end));
+}
+:root :is(.library, .inspector) {
+  background-color: var(--glass-panel);
+  background-image: linear-gradient(162deg, var(--panel-highlight), transparent 350px);
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-reflection);
+}
+.library-top, .workspace-header {
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-reflection), inset 0 -1px 0 var(--soft-inset);
+}
+.brand { letter-spacing: -.85px; font-weight: 740; }
+.breadcrumbs h1 { letter-spacing: -.15px; font-weight: 680; }
+:root .local-status { background-image: linear-gradient(153deg, var(--panel-highlight), transparent 60%); }
+
+:root .dark-button {
+  background-image: linear-gradient(145deg, var(--primary-highlight), transparent 72%);
+  box-shadow: inset 0 1px 0 #dee9ff43, 0 2px 4px #19397925;
+}
+.upload-button { border-radius: 12px; }
+.library-secondary-button, .library-bottom .folder-button { border-radius: 11px; }
+.library-secondary-button { box-shadow: var(--card-shadow); }
+.library-row :is(.paper-item, .folder-button) { border-radius: 10px; }
+.paper-item:is(.paper-active, .paper-active:hover) {
+  box-shadow: inset 2px 0 0 var(--row-edge), var(--card-shadow);
+}
+:root .pdf-file-icon { background-image: linear-gradient(163deg, var(--panel-highlight), transparent 72%); }
+.library-bottom { background-image: linear-gradient(170deg, transparent, var(--panel-highlight)); }
+
+:root .reader-toolbar {
+  background: transparent;
+  border-color: var(--glass-edge);
+}
+.reader-toolbar::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--header-highlight), transparent),
+    linear-gradient(115deg, var(--toolbar-wash-start), transparent 55%, var(--toolbar-wash-end)),
+    var(--glass-toolbar);
+  box-shadow: inset 0 1px 0 var(--glass-reflection), 0 4px 12px var(--soft-inset);
+  pointer-events: none;
+}
+:root .toolbar-group {
+  background-color: var(--glass-well);
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 1px var(--soft-inset);
+}
+:root .search-button:where(:not(.active, :hover)) { background-color: var(--glass-card); }
+:root .reader-scroll {
+  background-color: var(--desk-color);
+  background-image: var(--desk-background);
+  background-size: auto, auto, 17px 17px;
+}
+:root .pdf-sheet {
+  border-radius: 6px;
+  outline-color: var(--paper-edge);
+  box-shadow: var(--paper-shadow);
+}
+.page-placeholder { border-radius: 6px; }
+:root :is(.reader-footer, .inspector-footer) {
+  background-color: var(--glass-bar);
+  background-image: linear-gradient(110deg, transparent 48%, var(--panel-highlight));
+  border-color: var(--glass-edge);
+}
+
+.inspector-title h2 { letter-spacing: -.22px; font-weight: 720; }
+:root .inspector-icon {
+  background-image: linear-gradient(135deg, var(--panel-highlight), transparent 65%);
+  box-shadow: var(--card-shadow);
+}
+:root .inspector-tabs {
+  --tab-index: 0;
+  position: relative;
+  isolation: isolate;
+  background-color: var(--glass-well);
+  border-color: var(--glass-edge);
+}
+.inspector-tabs[data-tab="ask"] { --tab-index: 1; }
+.inspector-tabs[data-tab="notes"] { --tab-index: 2; }
+.inspector-tabs[data-tab="terms"] { --tab-index: 3; }
+.inspector-tabs::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 3px;
+  inset-inline-start: 3px;
+  inline-size: calc((100% - 15px) / 4);
+  translate: calc(var(--tab-index) * (100% + 3px)) 0;
+  border: 1px solid var(--soft-inset);
+  border-radius: 8px;
+  background-color: var(--tab-surface);
+  box-shadow: var(--card-shadow);
+  pointer-events: none;
+}
+.inspector-tabs[data-tab] .tab-active { background: transparent; box-shadow: none; }
+.excerpt-card, .translation-card, .entry-card, .assistant-answer {
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+:root :is(.excerpt-card, .entry-card, .term-form, .assistant-source, .assistant-answer, .image-reading-result > div) {
+  background-color: var(--glass-card);
+  border-color: var(--glass-edge);
+}
+:root .inspector .excerpt-card { border-left-color: var(--row-edge); }
+:root .translation-card {
+  background-color: var(--glass-translation);
+  background-image: linear-gradient(133deg, var(--panel-highlight), transparent 68%);
+  border-radius: 13px;
+}
+.term-translation { letter-spacing: .02em; }
+:root :is(.reader-menu, .outline-popover, .search-popover, .drawing-menu, .metadata-dialog) {
+  background-color: var(--glass-overlay);
+  border-color: var(--glass-edge);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 var(--glass-reflection), var(--menu-shadow);
+}
+:root .metadata-dialog {
+  border-radius: 17px;
+  background-image: linear-gradient(147deg, var(--header-highlight), transparent 155px);
+}
+:root .metadata-dialog::backdrop {
+  background-color: var(--dialog-shade);
+}
+:root .page-notes .page-note-card {
+  background: linear-gradient(145deg, var(--panel-highlight), transparent), var(--glass-note);
+  box-shadow: inset 0 1px 0 var(--glass-reflection), var(--card-shadow);
+}
+
+/* The toolbar uses its own background layer so its menus can blur the page underneath. */
+:root :is(.workspace-header, .library, .inspector, .reader-menu, .outline-popover, .search-popover, .drawing-menu, .metadata-dialog),
+.reader-toolbar::before {
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+
+@media (max-width: 1100px), (pointer: coarse) and (max-width: 1366px) {
+  .app-shell > :is(.library, .inspector) {
+    background-color: var(--glass-drawer);
+    box-shadow: inset 0 1px 0 var(--glass-reflection), var(--drawer-shadow);
+  }
+  .app-shell > .library { border-start-end-radius: 18px; border-end-end-radius: 18px; }
+  .app-shell > .inspector { border-start-start-radius: 18px; border-end-start-radius: 18px; }
+  .app-shell > .library > .library-top { border-start-end-radius: inherit; }
+  .app-shell > .inspector > .inspector-footer { border-end-start-radius: inherit; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root, :root[data-theme="dark"] {
+    --glass-panel: var(--panel);
+    --glass-bar: var(--panel);
+    --glass-toolbar: var(--panel);
+    --glass-overlay: var(--panel);
+    --glass-drawer: var(--panel);
+    --glass-card: var(--panel);
+    --glass-note: var(--panel);
+    --glass-translation: var(--panel);
+    --glass-well: var(--panel);
+    --glass-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.workspace-header, .library, .reader-toolbar, .inspector, .reader-scroll, .reader-footer, .inspector-footer) {
+    transition: background-color var(--motion-enter) var(--ease-ui), border-color var(--motion-enter) var(--ease-ui);
+  }
+  :where(button), .panel-resizer::before {
+    transition: background-color var(--motion-feedback) var(--ease-ui), border-color var(--motion-feedback) var(--ease-ui),
+      color var(--motion-feedback) var(--ease-ui), box-shadow var(--motion-feedback) var(--ease-ui), scale var(--motion-feedback) var(--ease-ui);
+  }
+  :is(.dark-button, .light-button, .search-button, .theme-toggle):active:not(:disabled) { scale: .975; }
+  .inspector-tabs::before {
+    transition: translate var(--motion-enter) var(--ease-ui), background-color var(--motion-enter) var(--ease-ui);
+  }
+  .library-content { animation: workbench-fade var(--motion-enter) var(--ease-ui); }
+  .outline-popover:not([hidden]), :is(.reader-menu, .search-popover, .drawing-menu) {
+    animation: workbench-menu var(--motion-enter) var(--ease-ui);
+  }
+  .metadata-dialog[open], .toast { animation: workbench-rise var(--motion-enter) var(--ease-ui); }
+  .metadata-dialog[open]::backdrop { animation: workbench-fade var(--motion-enter) var(--ease-ui); }
+  .inspector-body > :is(.assistant-qa, .image-interpretation, .collection-heading, .translation-card):not([hidden]),
+  .page-note-card { animation: workbench-fade var(--motion-enter) var(--ease-ui); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 1100px),
+       (prefers-reduced-motion: no-preference) and (pointer: coarse) and (max-width: 1366px) {
+  .app-shell > :is(.library, .inspector) {
+    transition: translate var(--motion-drawer) var(--ease-ui), visibility 0s linear var(--motion-drawer);
+  }
+  .app-shell > .drawer-open { transition-delay: 0s; }
+  .app-shell > .drawer-shade {
+    transition: opacity var(--motion-enter) var(--ease-ui), visibility 0s linear var(--motion-enter);
+  }
+  .app-shell > .drawer-shade[data-open="true"] { transition-delay: 0s; }
+}
+
+@keyframes workbench-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes workbench-menu {
+  from { opacity: 0; translate: 0 -4px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes workbench-rise {
+  from { opacity: 0; translate: 0 7px; }
+  to { opacity: 1; translate: 0 0; }
+}
